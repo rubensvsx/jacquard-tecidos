@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jacquard · Guia Visual de Tecidos</title>
 <meta name="description" content="Guia visual e pesquisável de tecidos para corte e costura: fotos, texturas, caimento, composição, parâmetros de costura e dicas.">
+<link rel="canonical" href="https://jacquard-tecidos.rubensonrails.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jacquard">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Jacquard · Guia Visual de Tecidos">
+<meta property="og:description" content="85 tecidos com foto, textura, caimento, composição, parâmetros de costura e dicas de bancada. Busque e consulte pelo celular.">
+<meta property="og:url" content="https://jacquard-tecidos.rubensonrails.com.br/">
+<meta property="og:image" content="https://jacquard-tecidos.rubensonrails.com.br/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fdfcf9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233d5a73'/%3E%3Cpath d='M6 9h20M6 16h20M6 23h20' stroke='%23fdfcf9' stroke-width='3'/%3E%3Cpath d='M10 5v22M17 5v22M24 5v22' stroke='%23fdfcf9' stroke-width='2' opacity='.45'/%3E%3C/svg%3E">
 <style>
@@ -137,6 +148,7 @@ mark{background:#fbe9a6;padding:0 1px;border-radius:2px}
 var D=null,T=[],byId={};
 var $=function(s){return document.querySelector(s)};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var slug=function(t){return t.id+"-"+String(t.nome).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")};
 var norm=function(s){return String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()};
 var GRP=[["Tecidos Planos Leves e Fluidos","Planos leves","#3d5a73"],["Tecidos Planos Médios e Casuais","Planos médios","#4d6b53"],["Tecidos Planos Pesados, Estruturados e Alfaiataria","Planos pesados","#2c3e55"],["Malhas","Malhas","#9e5339"],["Especiais, Rendas e Não-Tecidos","Rendas e especiais","#73445a"]];
 var NIV=["Iniciante","Intermediário","Avançado"];
@@ -185,7 +197,7 @@ function render(){
   var r=T.filter(match);
   if(S.q)r.sort(function(a,b){return score(a)-score(b)||a.id-b.id});
   $("#grid").innerHTML=r.map(function(t){
-    return '<a class="card" href="#/'+t.id+'" style="--c:'+t.cor+'"><div class="im"><img loading="lazy" decoding="async" src="img/t/'+pad(t.id)+'.webp" alt="'+esc(t.nome)+'"><span class="n">'+pad(t.id)+'</span></div><div class="tx"><h3>'+esc(t.nome)+'</h3><p>'+esc(t.cab.replace(/^.*?•\s*/,"").toLowerCase().replace(/^./,function(c){return c.toUpperCase()}))+'</p></div></a>';
+    return '<a class="card" href="#/'+slug(t)+'" style="--c:'+t.cor+'"><div class="im"><img loading="lazy" decoding="async" src="img/t/'+pad(t.id)+'.webp" alt="'+esc(t.nome)+'"><span class="n">'+pad(t.id)+'</span></div><div class="tx"><h3>'+esc(t.nome)+'</h3><p>'+esc(t.cab.replace(/^.*?•\s*/,"").toLowerCase().replace(/^./,function(c){return c.toUpperCase()}))+'</p></div></a>';
   }).join("");
   $("#count").textContent=r.length+(r.length===1?" tecido":" tecidos")+(r.length<T.length?" de "+T.length:"");
   $("#empty").hidden=r.length>0;
@@ -205,7 +217,7 @@ function ficha(t){
   var ideal=t.ideal.map(function(x){return '<div class="ii">'+d.icones[x]+'<span>'+esc(x)+'</span></div>'}).join("");
   var i=T.indexOf(t),pv=T[(i+T.length-1)%T.length],nx=T[(i+1)%T.length];
   return '<div style="--c:'+t.cor+';--band:'+t.banda+'">'+
-  '<div class="nav"><a class="btn" href="#/">← Voltar</a><button class="btn pri" id="png">⬇ <span class="lg">Salvar como </span>imagem</button><button class="btn" id="lnk">🔗 <span class="lg">Copiar </span>link</button><span class="sp"></span><a class="btn" href="#/'+pv.id+'" title="Anterior">‹</a><a class="btn" href="#/'+nx.id+'" title="Próximo">›</a></div>'+
+  '<div class="nav"><a class="btn" href="#/">← Voltar</a><button class="btn pri" id="png">⬇ <span class="lg">Salvar como </span>imagem</button><button class="btn" id="lnk">🔗 <span class="lg">Copiar </span>link</button><span class="sp"></span><a class="btn" href="#/'+slug(pv)+'" title="Anterior">‹</a><a class="btn" href="#/'+slug(nx)+'" title="Próximo">›</a></div>'+
   '<div class="fh"><span class="num">'+pad(t.id)+'</span><span>'+esc(t.cab)+'</span><span class="badge">'+esc(t.nivel)+'</span></div>'+
   '<div class="trow"><div><h2>'+esc(t.nome.toUpperCase())+'</h2><div class="alt"><b>OUTROS NOMES / VARIANTES:</b> '+t.outros.map(esc).join(" • ")+'</div></div><div class="lig"><div class="ligl">'+esc(t.ligamento)+'</div><div class="ligb">'+t.ligsvg+'</div></div></div>'+
   '<div class="imgs"><div class="pn"><div class="pi"><img src="img/f/'+pad(t.id)+'.webp" alt="Foto de '+esc(t.nome)+'"></div><div class="cap">Foto real</div></div>'+
@@ -225,9 +237,10 @@ function ficha(t){
 }
 function route(){
   if(!D)return;
-  var m=location.hash.match(/^#\/(\d+)$/);
+  var m=location.hash.match(/^#\/(\d+)(?:-[a-z0-9-]*)?$/);
   if(m&&byId[+m[1]]){
     var t=byId[+m[1]];
+    if(location.hash!=="#/"+slug(t)){history.replaceState(null,"","#/"+slug(t))}
     document.body.classList.add("det");$("#ficha").innerHTML=ficha(t);
     document.title=t.nome+" · Jacquard";window.scrollTo(0,0);
     $("#png").onclick=function(){exportPng(t)};
@@ -241,9 +254,9 @@ window.addEventListener("hashchange",route);
 document.addEventListener("click",function(e){if(e.target.closest("a.card"))window._y=window.scrollY});
 document.addEventListener("keydown",function(e){
   if(!document.body.classList.contains("det")||/INPUT|SELECT/.test(e.target.tagName))return;
-  var m=location.hash.match(/^#\/(\d+)$/);if(!m)return;var i=T.indexOf(byId[+m[1]]);
-  if(e.key==="ArrowRight")location.hash="#/"+T[(i+1)%T.length].id;
-  if(e.key==="ArrowLeft")location.hash="#/"+T[(i+T.length-1)%T.length].id;
+  var m=location.hash.match(/^#\/(\d+)/);if(!m)return;var i=T.indexOf(byId[+m[1]]);
+  if(e.key==="ArrowRight")location.hash="#/"+slug(T[(i+1)%T.length]);
+  if(e.key==="ArrowLeft")location.hash="#/"+slug(T[(i+T.length-1)%T.length]);
   if(e.key==="Escape")location.hash="#/";
 });
 function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("on")},2200)}
