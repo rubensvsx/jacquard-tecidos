@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jacquard · Guia Visual de Tecidos</title>
+<meta name="description" content="Guia visual e pesquisável de tecidos para corte e costura: fotos, texturas, caimento, composição, parâmetros de costura e dicas.">
+<meta name="theme-color" content="#fdfcf9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233d5a73'/%3E%3Cpath d='M6 9h20M6 16h20M6 23h20' stroke='%23fdfcf9' stroke-width='3'/%3E%3Cpath d='M10 5v22M17 5v22M24 5v22' stroke='%23fdfcf9' stroke-width='2' opacity='.45'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fdfcf9;--ink:#23272e;--mut:#6b7078;--line:#ddd8cc;--card:#fff;--c:#3d5a73;--band:#eef2f5;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.45}
+button,select,input{font:inherit;color:inherit}
+header.top{position:sticky;top:0;z-index:20;background:rgba(253,252,249,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.brandrow{display:flex;align-items:baseline;gap:10px;padding:12px 0 6px;flex-wrap:wrap}
+.brandrow h1{font-family:var(--serif);font-size:22px;letter-spacing:.04em;margin:0;font-weight:700}
+.brandrow span{color:var(--mut);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.search{position:relative;margin:4px 0 8px}
+.search input{width:100%;padding:11px 40px 11px 40px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px;outline:none}
+.search input:focus{border-color:#3d5a73;box-shadow:0 0 0 3px rgba(61,90,115,.15)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mut)}
+.search .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;width:32px;height:32px;font-size:20px;color:var(--mut);cursor:pointer;display:none}
+.filters{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:10px;align-items:center}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--c)}
+.chip[aria-pressed=true] i{box-shadow:0 0 0 1.5px #fff}
+.sel{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;font-size:13px}
+.sep{width:1px;height:20px;background:var(--line);margin:0 4px}
+.meta{display:flex;justify-content:space-between;align-items:center;padding:10px 0;color:var(--mut);font-size:13px}
+.meta button{border:0;background:none;color:#3d5a73;cursor:pointer;text-decoration:underline;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;padding-bottom:40px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}}
+.card{display:block;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;padding:0;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.card .im{aspect-ratio:180/113;background:#eee;position:relative}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card .n{position:absolute;left:8px;top:8px;background:var(--c);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;letter-spacing:.04em}
+.card .tx{padding:9px 11px 11px;border-top:3px solid var(--c)}
+.card h3{font-family:var(--serif);font-size:16px;margin:0 0 3px;line-height:1.2}
+.card p{margin:0;font-size:12px;color:var(--mut);line-height:1.35}
+.empty{text-align:center;color:var(--mut);padding:60px 10px}
+/* ficha */
+#ficha{display:none;padding-bottom:60px}
+body.det #lista{display:none}
+body.det #ficha{display:block}
+body.det .filters,body.det .search{display:none}
+.nav{display:flex;gap:8px;align-items:center;padding:10px 0;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 13px;font-size:14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;text-decoration:none;color:inherit}
+.btn.pri{background:var(--c);border-color:var(--c);color:#fff}
+.nav .sp{flex:1}
+.fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--c);padding-bottom:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--c);font-weight:700}
+.fh .num{background:var(--c);color:#fff;padding:2px 8px;border-radius:5px}
+.fh .badge{border:1px solid #b9962f;color:#8a6d12;padding:1px 8px;border-radius:4px;font-size:11px}
+.trow{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.trow h2{font-family:var(--serif);font-size:clamp(28px,6vw,42px);margin:0 0 4px;letter-spacing:.02em;line-height:1.05}
+.alt{font-size:13px;color:#444;max-width:640px}
+.lig{width:230px;max-width:100%}
+.ligl{font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--c);text-align:right;margin-bottom:3px}
+.ligb{height:62px}
+.ligb .wv{width:100%;height:100%;display:block}
+.imgs{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media(min-width:760px){.imgs{grid-template-columns:repeat(3,1fr)}}
+.pn{border:1px solid var(--line);background:#fff;padding:6px;border-radius:6px}
+.pn .pi{aspect-ratio:180/113;overflow:hidden;background:#f1efe9}
+.pn img{width:100%;height:100%;object-fit:cover;display:block}
+.pn .pi.cbg svg{width:100%;height:100%;display:block}
+.cap{font-size:10.5px;text-align:center;letter-spacing:.1em;color:#555;padding-top:5px;text-transform:uppercase}
+.desc{font-size:16px;margin:6px 0 14px}
+.box{border:1px solid var(--line);background:#fff;border-radius:8px;margin-bottom:12px;overflow:hidden}
+.g3{display:grid;grid-template-columns:1fr}
+@media(min-width:700px){.g3{grid-template-columns:1.2fr 1fr 1.4fr}.g3 .cell+.cell{border-left:1px solid var(--line)}}
+.cell{padding:10px 13px}
+.g3 .cell+.cell{border-top:1px solid var(--line)}
+@media(min-width:700px){.g3 .cell+.cell{border-top:0}}
+.lb{display:block;font-size:10.5px;letter-spacing:.12em;color:var(--c);text-transform:uppercase;margin-bottom:4px}
+.val{font-size:14.5px}.sm{font-size:12.5px;color:var(--mut);margin-top:2px}
+.yes{color:#a33;font-weight:700}.no{color:#2c7a4b;font-weight:700}
+.props{display:grid;grid-template-columns:repeat(5,1fr)}
+.pc{padding:10px 4px;text-align:center;border-left:1px solid var(--line)}
+.pc:first-child{border-left:0}
+.pc b{display:block;font-size:9.5px;letter-spacing:.08em;margin-bottom:6px}
+@media(min-width:700px){.pc b{font-size:10.5px}}
+.dots{display:flex;gap:3px;justify-content:center;margin-bottom:5px}
+.dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid;display:block}
+.pc span{font-size:11.5px;color:var(--mut)}
+.row2{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.row2{grid-template-columns:1fr 1fr}}
+.cic{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:var(--band);border:1px solid color-mix(in srgb,var(--c) 35%,white);color:var(--c);display:flex;align-items:center;justify-content:center}
+.cic .ic{width:23px;height:23px}
+.ic{display:block}
+.flex{display:flex;gap:12px;align-items:flex-start}
+.ideal{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px 6px;margin-top:6px}
+.ii{text-align:center;font-size:12px;line-height:1.2}
+.ii svg{width:40px;height:40px;margin:0 auto 4px;color:#2a2f36;display:block}
+.band{background:var(--c);color:#fff;font-size:11px;letter-spacing:.14em;padding:7px 13px;font-weight:700}
+.g4{display:grid;grid-template-columns:1fr}
+@media(min-width:620px){.g4{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.g4{grid-template-columns:repeat(4,1fr)}}
+.g4 .cell{border-top:1px solid var(--line)}
+.csh{display:flex;gap:8px;align-items:center;margin-bottom:5px}
+.csh .lb{margin:0}
+ul{margin:4px 0 0;padding-left:18px}li{margin:3px 0;font-size:14px}
+.foot{text-align:center;color:var(--mut);font-size:12px;padding:14px 0}
+mark{background:#fbe9a6;padding:0 1px;border-radius:2px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#23272e;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.toast.on{opacity:1}
+@media(max-width:520px){.lig{width:100%}.ligl{text-align:left}.props{grid-template-columns:repeat(5,minmax(0,1fr))}.pc{padding:10px 1px;min-width:0}.pc b{font-size:8px;letter-spacing:0}.pc span{font-size:10px}.dots{gap:2px}.dots i{width:6px;height:6px;border-width:1.2px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="brandrow"><h1>JACQUARD</h1><span>Guia visual de tecidos</span></div>
+ <div class="search">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+  <input id="q" type="search" placeholder="Buscar tecido, composição, uso… (ex.: cetim, linho, calça)" autocomplete="off" enterkeyhint="search">
+  <button class="clr" id="clr" aria-label="Limpar busca">×</button>
+ </div>
+ <div class="filters" id="filters"></div>
+</div></header>
+<main class="wrap">
+ <section id="lista">
+  <div class="meta"><span id="count"></span><button id="reset" hidden>Limpar filtros</button></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>Nenhum tecido encontrado. Tente outro termo ou limpe os filtros.</div>
+ </section>
+ <section id="ficha"></section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+"use strict";
+var D=null,T=[],byId={};
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var norm=function(s){return String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()};
+var GRP=[["Tecidos Planos Leves e Fluidos","Planos leves","#3d5a73"],["Tecidos Planos Médios e Casuais","Planos médios","#4d6b53"],["Tecidos Planos Pesados, Estruturados e Alfaiataria","Planos pesados","#2c3e55"],["Malhas","Malhas","#9e5339"],["Especiais, Rendas e Não-Tecidos","Rendas e especiais","#73445a"]];
+var NIV=["Iniciante","Intermediário","Avançado"];
+var ELA=[["Rígido","r"],["Moderado","m"],["Elástico","e"]];
+var S={q:"",g:null,n:null,e:null,u:""};
+
+fetch("data.json").then(function(r){return r.json()}).then(function(d){
+  D=d;T=d.tecidos;T.forEach(function(t){
+    t.id=+t.id;byId[t.id]=t;
+    t._s=norm([t.nome,t.outros.join(" "),t.categoria,t.grupo,t.desc,t.comp.join(" "),t.ideal.join(" "),t.toque,t.cab,t.texlabel,t.ligamento].join(" | "));
+    t._n=norm(t.nome+" "+t.outros.join(" "));
+  });
+  buildFilters();render();route();
+}).catch(function(){ $("#count").textContent="Não foi possível carregar os dados."});
+
+function buildFilters(){
+  var h="";
+  GRP.forEach(function(g,i){h+='<button class="chip" data-k="g" data-v="'+i+'" aria-pressed="false" style="--c:'+g[2]+'"><i></i>'+g[1]+'</button>'});
+  h+='<span class="sep"></span>';
+  NIV.forEach(function(n){h+='<button class="chip" data-k="n" data-v="'+n+'" aria-pressed="false">'+n+'</button>'});
+  h+='<span class="sep"></span>';
+  ELA.forEach(function(e){h+='<button class="chip" data-k="e" data-v="'+e[1]+'" aria-pressed="false">'+e[0]+'</button>'});
+  var cnt={};T.forEach(function(t){t.ideal.forEach(function(x){cnt[x]=(cnt[x]||0)+1})});
+  var us=Object.keys(cnt).filter(function(k){return cnt[k]>=3}).sort(function(a,b){return a.localeCompare(b,"pt")});
+  h+='<select class="sel" id="uso" aria-label="Ideal para"><option value="">Ideal para…</option>'+us.map(function(u){return '<option>'+esc(u)+'</option>'}).join("")+'</select>';
+  $("#filters").innerHTML=h;
+  $("#filters").addEventListener("click",function(ev){
+    var b=ev.target.closest(".chip");if(!b)return;
+    var k=b.dataset.k,v=b.dataset.v;S[k]=(S[k]===v)?null:v;
+    document.querySelectorAll('.chip[data-k="'+k+'"]').forEach(function(x){x.setAttribute("aria-pressed",String(S[k]===x.dataset.v))});
+    render();
+  });
+  $("#uso").addEventListener("change",function(){S.u=this.value;render()});
+}
+function elaCls(t){var e=t.propn.elasticidade;return e<=2?"r":(e===3?"m":"e")}
+function match(t){
+  if(S.g!==null&&t.grupo!==GRP[S.g][0])return false;
+  if(S.n&&t.nivel.indexOf(S.n)<0)return false;
+  if(S.e&&elaCls(t)!==S.e)return false;
+  if(S.u&&t.ideal.indexOf(S.u)<0)return false;
+  if(S.q){var w=norm(S.q).split(/\s+/).filter(Boolean);for(var i=0;i<w.length;i++){if(t._s.indexOf(w[i])<0)return false}}
+  return true;
+}
+function score(t){ if(!S.q)return 0;var q=norm(S.q);return t._n.indexOf(q)===0?0:(t._n.indexOf(q)>=0?1:2)}
+function render(){
+  var r=T.filter(match);
+  if(S.q)r.sort(function(a,b){return score(a)-score(b)||a.id-b.id});
+  $("#grid").innerHTML=r.map(function(t){
+    return '<a class="card" href="#/'+t.id+'" style="--c:'+t.cor+'"><div class="im"><img loading="lazy" decoding="async" src="img/t/'+pad(t.id)+'.webp" alt="'+esc(t.nome)+'"><span class="n">'+pad(t.id)+'</span></div><div class="tx"><h3>'+esc(t.nome)+'</h3><p>'+esc(t.cab.replace(/^.*?•\s*/,"").toLowerCase().replace(/^./,function(c){return c.toUpperCase()}))+'</p></div></a>';
+  }).join("");
+  $("#count").textContent=r.length+(r.length===1?" tecido":" tecidos")+(r.length<T.length?" de "+T.length:"");
+  $("#empty").hidden=r.length>0;
+  var on=S.q||S.g!==null||S.n||S.e||S.u;$("#reset").hidden=!on;
+  $("#clr").style.display=S.q?"block":"none";
+}
+function pad(n){return (n<10?"0":"")+n}
+$("#q").addEventListener("input",function(){S.q=this.value.trim();render();if(document.body.classList.contains("det")&&S.q){location.hash="#/"}});
+$("#clr").addEventListener("click",function(){$("#q").value="";S.q="";render();$("#q").focus()});
+$("#reset").addEventListener("click",function(){S={q:"",g:null,n:null,e:null,u:""};$("#q").value="";$("#uso").value="";document.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed","false")});render()});
+
+function ficha(t){
+  var d=D,c=t.costura;
+  var cc=function(ic,l,v){return '<div class="cell"><div class="csh"><span class="cic">'+d.fn[ic]+'</span><b class="lb">'+l+'</b></div><div class="val">'+esc(v)+'</div></div>'};
+  var dots=function(n){var s="";for(var k=0;k<5;k++)s+='<i style="'+(k<n?'background:'+t.cor+';':'')+'border-color:'+t.cor+'"></i>';return s};
+  var props=t.props.map(function(p){return '<div class="pc"><b>'+p[0]+'</b><div class="dots">'+dots(p[1])+'</div><span>'+esc(p[2])+'</span></div>'}).join("");
+  var ideal=t.ideal.map(function(x){return '<div class="ii">'+d.icones[x]+'<span>'+esc(x)+'</span></div>'}).join("");
+  var i=T.indexOf(t),pv=T[(i+T.length-1)%T.length],nx=T[(i+1)%T.length];
+  return '<div style="--c:'+t.cor+';--band:'+t.banda+'">'+
+  '<div class="nav"><a class="btn" href="#/">← Voltar</a><span class="sp"></span><a class="btn" href="#/'+pv.id+'" title="Anterior">‹</a><a class="btn" href="#/'+nx.id+'" title="Próximo">›</a></div>'+
+  '<div class="fh"><span class="num">'+pad(t.id)+'</span><span>'+esc(t.cab)+'</span><span class="badge">'+esc(t.nivel)+'</span></div>'+
+  '<div class="trow"><div><h2>'+esc(t.nome.toUpperCase())+'</h2><div class="alt"><b>OUTROS NOMES / VARIANTES:</b> '+t.outros.map(esc).join(" • ")+'</div></div><div class="lig"><div class="ligl">'+esc(t.ligamento)+'</div><div class="ligb">'+t.ligsvg+'</div></div></div>'+
+  '<div class="imgs"><div class="pn"><div class="pi"><img src="img/f/'+pad(t.id)+'.webp" alt="Foto de '+esc(t.nome)+'"></div><div class="cap">Foto real</div></div>'+
+  '<div class="pn"><div class="pi"><img src="img/x/'+pad(t.id)+'.webp" alt="Textura"></div><div class="cap">Textura — '+esc(t.texlabel)+'</div></div>'+
+  '<div class="pn"><div class="pi cbg">'+t.cmsvg+'</div><div class="cap">Caimento — '+esc(t.caimento)+'</div></div></div>'+
+  '<p class="desc">'+esc(t.desc)+'</p>'+
+  '<div class="box g3"><div class="cell"><b class="lb">Composição comum</b><div class="val">'+esc(t.comp.join(", "))+'</div></div>'+
+  '<div class="cell"><b class="lb">Gramatura aprox.</b><div class="val"><b>'+esc(t.gram)+'</b></div><div class="sm">'+esc(t.gramdesc)+'</div></div>'+
+  '<div class="cell"><b class="lb">Encolhimento &amp; pré-lavagem</b><div class="val">'+t.encolhe+'</div><div class="sm">'+esc(t.obs)+'</div></div></div>'+
+  '<div class="box props">'+props+'</div>'+
+  '<div class="row2"><div class="box"><div class="cell flex"><span class="cic">'+d.fn.mao+'</span><div><b class="lb">Toque &amp; aspecto</b><div class="val">'+esc(t.toque)+'</div></div></div></div>'+
+  '<div class="box"><div class="cell"><b class="lb">Ideal para</b><div class="ideal">'+ideal+'</div></div></div></div>'+
+  '<div class="box"><div class="band">PARÂMETROS DE COSTURA — CONFIGURAÇÃO DA MÁQUINA</div><div class="g4">'+cc("agulha","Agulha",c.agulha)+cc("maquina","Ponto",c.ponto)+cc("linha","Linha",c.linha)+cc("acab","Acabamento",c.acabamento)+'</div></div>'+
+  '<div class="row2"><div class="box"><div class="cell flex"><span class="cic">'+d.fn.dica+'</span><div><b class="lb">Dicas de bancada</b><ul>'+t.dicas.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div></div></div>'+
+  '<div class="box"><div class="cell flex"><span class="cic">'+d.fn.lavagem+'</span><div><b class="lb">Cuidados básicos</b><ul>'+t.cuidados.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div></div></div></div>'+
+  '<div class="nav"><button class="btn pri" id="png">⬇ Salvar como imagem</button><button class="btn" id="lnk">🔗 Copiar link</button></div>'+
+  '<div class="foot">Guia Visual de Tecidos • Ficha '+pad(t.id)+' — '+esc(t.nome)+'</div></div>';
+}
+function route(){
+  if(!D)return;
+  var m=location.hash.match(/^#\/(\d+)$/);
+  if(m&&byId[+m[1]]){
+    var t=byId[+m[1]];
+    document.body.classList.add("det");$("#ficha").innerHTML=ficha(t);
+    document.title=t.nome+" · Jacquard";window.scrollTo(0,0);
+    $("#png").onclick=function(){exportPng(t)};
+    $("#lnk").onclick=function(){copyLink()};
+  }else{
+    document.body.classList.remove("det");document.title="Jacquard · Guia Visual de Tecidos";
+    var y=window._y||0; if(y)setTimeout(function(){window.scrollTo(0,y)},0);
+  }
+}
+window.addEventListener("hashchange",route);
+document.addEventListener("click",function(e){if(e.target.closest("a.card"))window._y=window.scrollY});
+document.addEventListener("keydown",function(e){
+  if(!document.body.classList.contains("det")||/INPUT|SELECT/.test(e.target.tagName))return;
+  var m=location.hash.match(/^#\/(\d+)$/);if(!m)return;var i=T.indexOf(byId[+m[1]]);
+  if(e.key==="ArrowRight")location.hash="#/"+T[(i+1)%T.length].id;
+  if(e.key==="ArrowLeft")location.hash="#/"+T[(i+T.length-1)%T.length].id;
+  if(e.key==="Escape")location.hash="#/";
+});
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("on")},2200)}
+function copyLink(){
+  var u=location.href;
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){toast("Link copiado")},function(){prompt("Copie o link:",u)})}
+  else prompt("Copie o link:",u);
+}
+
+/* ---------- exportar ficha como imagem (canvas, sem bibliotecas) ---------- */
+function loadImg(src){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=src})}
+function svgImg(s,col){
+  s=s.replace(/currentColor/g,col);
+  if(s.indexOf("xmlns")<0)s=s.replace("<svg",'<svg xmlns="http://www.w3.org/2000/svg"');
+  return loadImg("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s)).catch(function(){return null});
+}
+function wrap(ctx,text,x,y,w,lh,maxL){
+  var words=String(text).split(/\s+/),line="",n=0;
+  for(var i=0;i<words.length;i++){
+    var tst=line?line+" "+words[i]:words[i];
+    if(ctx.measureText(tst).width>w&&line){ctx.fillText(line,x,y);y+=lh;line=words[i];n++;if(maxL&&n>=maxL-1){var rest=words.slice(i).join(" ");while(ctx.measureText(rest+"…").width>w&&rest.length>1)rest=rest.slice(0,-1);ctx.fillText(rest+(words.slice(i).join(" ").length>rest.length?"…":""),x,y);return y+lh}}
+    else line=tst;
+  }
+  if(line){ctx.fillText(line,x,y);y+=lh}
+  return y;
+}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function exportPng(t){
+  var btn=$("#png");btn.disabled=true;btn.textContent="Gerando imagem…";
+  var pn=pad(t.id);
+  Promise.all([loadImg("img/f/"+pn+".webp"),loadImg("img/x/"+pn+".webp"),svgImg(t.ligsvg,t.cor),svgImg(t.cmsvg,t.cor)]).then(function(im){
+    var W=1080,P=40,S=2,col=t.cor,serif=getComputedStyle(document.documentElement).getPropertyValue("--serif");
+    var cv=document.createElement("canvas");cv.width=W*S;var ctx=cv.getContext("2d");
+    // altura provisória grande; recortamos no final
+    cv.height=2600*S;ctx.scale(S,S);
+    ctx.fillStyle="#fdfcf9";ctx.fillRect(0,0,W,2600);
+    var y=0;
+    ctx.fillStyle=col;ctx.fillRect(0,0,W,10);y=48;
+    ctx.fillStyle=col;rr(ctx,P,y-22,52,30,6);ctx.fill();ctx.fillStyle="#fff";ctx.font="700 18px system-ui,sans-serif";ctx.textAlign="center";ctx.fillText(pn,P+26,y-1);ctx.textAlign="left";
+    ctx.fillStyle=col;ctx.font="700 16px system-ui,sans-serif";ctx.fillText(t.cab.toUpperCase(),P+66,y-1);
+    ctx.textAlign="right";ctx.fillStyle="#6b7078";ctx.font="600 14px system-ui,sans-serif";ctx.fillText(t.nivel.toUpperCase(),W-P,y-1);ctx.textAlign="left";
+    y+=14;ctx.fillStyle=col;ctx.fillRect(P,y,W-2*P,2);y+=54;
+    ctx.fillStyle="#23272e";ctx.font="700 50px "+serif;
+    var nm=t.nome.toUpperCase();ctx.fillText(nm,P,y);
+    if(im[2]){var lw=250,lh=Math.min(52,lw*im[2].height/im[2].width);ctx.drawImage(im[2],W-P-lw,y-46,lw,lh)}
+    y+=28;ctx.fillStyle="#444";ctx.font="15px system-ui,sans-serif";
+    y=wrap(ctx,"OUTROS NOMES: "+t.outros.join(" • "),P,y,W-2*P-290,21,2);
+    y+=14;
+    var pw=(W-2*P-2*16)/3,ph=pw*113/180,labs=["FOTO REAL","TEXTURA — "+t.texlabel,"CAIMENTO — "+t.caimento];
+    for(var k=0;k<3;k++){
+      var x=P+k*(pw+16);ctx.fillStyle="#fff";ctx.strokeStyle="#ddd8cc";ctx.lineWidth=1;rr(ctx,x,y,pw,ph+40,6);ctx.fill();ctx.stroke();
+      ctx.save();ctx.beginPath();ctx.rect(x+6,y+6,pw-12,ph-12+0);ctx.clip();
+      var bw=pw-12,bh=ph-12;
+      if(k<2){var I=im[k],r=Math.max(bw/I.width,bh/I.height),dw=I.width*r,dh=I.height*r;ctx.drawImage(I,x+6+(bw-dw)/2,y+6+(bh-dh)/2,dw,dh)}
+      else{ctx.fillStyle="#f1efe9";ctx.fillRect(x+6,y+6,bw,bh);if(im[3])ctx.drawImage(im[3],x+6,y+6,bw,bh)}
+      ctx.restore();
+      ctx.fillStyle="#555";ctx.font="600 12px system-ui,sans-serif";ctx.textAlign="center";
+      var lb=labs[k];while(ctx.measureText(lb).width>pw-14&&lb.length>4)lb=lb.slice(0,-2);ctx.fillText(lb,x+pw/2,y+ph+22);ctx.textAlign="left";
+    }
+    y+=ph+40+28;
+    ctx.fillStyle="#23272e";ctx.font="19px system-ui,sans-serif";y=wrap(ctx,t.desc,P,y,W-2*P,28)+8;
+    // caixa 3 colunas
+    var bx=P,bw3=W-2*P,bh3=104;ctx.fillStyle="#fff";ctx.strokeStyle="#ddd8cc";rr(ctx,bx,y,bw3,bh3,8);ctx.fill();ctx.stroke();
+    var cw=[.36,.26,.38],cx=bx;
+    var enc=t.encolhe.replace(/<[^>]+>/g,"");
+    var cells=[["COMPOSIÇÃO COMUM",t.comp.join(", "),""],["GRAMATURA APROX.",t.gram,t.gramdesc],["ENCOLHIMENTO & PRÉ-LAVAGEM",enc,t.obs]];
+    for(var j=0;j<3;j++){
+      var w=bw3*cw[j];if(j>0){ctx.beginPath();ctx.moveTo(cx,y);ctx.lineTo(cx,y+bh3);ctx.stroke()}
+      ctx.fillStyle=col;ctx.font="700 12px system-ui,sans-serif";ctx.fillText(cells[j][0],cx+14,y+24);
+      ctx.fillStyle="#23272e";ctx.font=(j===1?"700 ":"")+"16px system-ui,sans-serif";var yy=wrap(ctx,cells[j][1],cx+14,y+48,w-28,21,2);
+      ctx.fillStyle="#6b7078";ctx.font="13px system-ui,sans-serif";if(cells[j][2])wrap(ctx,cells[j][2],cx+14,yy+2,w-28,17,2);
+      cx+=w;
+    }
+    y+=bh3+14;
+    // propriedades
+    var ph2=84;ctx.fillStyle="#fff";ctx.strokeStyle="#ddd8cc";rr(ctx,P,y,bw3,ph2,8);ctx.fill();ctx.stroke();
+    var pw5=bw3/5;
+    t.props.forEach(function(p,i){
+      var cx2=P+i*pw5+pw5/2;if(i>0){ctx.beginPath();ctx.moveTo(P+i*pw5,y);ctx.lineTo(P+i*pw5,y+ph2);ctx.stroke()}
+      ctx.fillStyle="#23272e";ctx.font="700 12px system-ui,sans-serif";ctx.textAlign="center";ctx.fillText(p[0],cx2,y+22);
+      for(var q=0;q<5;q++){ctx.beginPath();ctx.arc(cx2-36+q*18,y+42,6,0,7);if(q<p[1]){ctx.fillStyle=col;ctx.fill()}ctx.strokeStyle=col;ctx.lineWidth=1.6;ctx.stroke()}
+      ctx.lineWidth=1;ctx.strokeStyle="#ddd8cc";ctx.fillStyle="#6b7078";ctx.font="13px system-ui,sans-serif";ctx.fillText(p[2],cx2,y+68);ctx.textAlign="left";
+    });
+    y+=ph2+14;
+    // toque + ideal
+    var hw=(bw3-16)/2,bt=118;
+    ctx.fillStyle="#fff";ctx.strokeStyle="#ddd8cc";rr(ctx,P,y,hw,bt,8);ctx.fill();ctx.stroke();rr(ctx,P+hw+16,y,hw,bt,8);ctx.fill();ctx.stroke();
+    ctx.fillStyle=col;ctx.font="700 12px system-ui,sans-serif";ctx.fillText("TOQUE & ASPECTO",P+14,y+24);ctx.fillText("IDEAL PARA",P+hw+30,y+24);
+    ctx.fillStyle="#23272e";ctx.font="16px system-ui,sans-serif";wrap(ctx,t.toque,P+14,y+48,hw-28,22,4);
+    ctx.font="15px system-ui,sans-serif";wrap(ctx,t.ideal.join(" • "),P+hw+30,y+48,hw-28,22,4);
+    y+=bt+14;
+    // costura
+    ctx.fillStyle=col;rr(ctx,P,y,bw3,32,6);ctx.fill();ctx.fillStyle="#fff";ctx.font="700 12px system-ui,sans-serif";ctx.fillText("PARÂMETROS DE COSTURA — CONFIGURAÇÃO DA MÁQUINA",P+14,y+21);y+=32;
+    var cs=[["AGULHA",t.costura.agulha],["PONTO",t.costura.ponto],["LINHA",t.costura.linha],["ACABAMENTO",t.costura.acabamento]],cw4=bw3/4;
+    ctx.fillStyle="#fff";ctx.strokeStyle="#ddd8cc";ctx.fillRect(P,y,bw3,86);ctx.strokeRect(P,y,bw3,86);
+    cs.forEach(function(c,i){var x=P+i*cw4;if(i>0){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+86);ctx.stroke()}
+      ctx.fillStyle=col;ctx.font="700 12px system-ui,sans-serif";ctx.fillText(c[0],x+14,y+24);ctx.fillStyle="#23272e";ctx.font="15px system-ui,sans-serif";wrap(ctx,c[1],x+14,y+46,cw4-26,20,2)});
+    y+=86+14;
+    // dicas e cuidados
+    function listBox(x,w,title,items){
+      ctx.font="15px system-ui,sans-serif";var hh=44;items.forEach(function(it){hh+=Math.ceil(ctx.measureText(it).width/(w-48))*21+6});
+      return hh}
+    var h1=listBox(P,hw,"",t.dicas),h2=listBox(P+hw+16,hw,"",t.cuidados),hb=Math.max(h1,h2,80);
+    [[P,"DICAS DE BANCADA",t.dicas],[P+hw+16,"CUIDADOS BÁSICOS",t.cuidados]].forEach(function(b){
+      ctx.fillStyle="#fff";ctx.strokeStyle="#ddd8cc";rr(ctx,b[0],y,hw,hb,8);ctx.fill();ctx.stroke();
+      ctx.fillStyle=col;ctx.font="700 12px system-ui,sans-serif";ctx.fillText(b[1],b[0]+14,y+24);
+      ctx.fillStyle="#23272e";ctx.font="15px system-ui,sans-serif";var yy=y+48;
+      b[2].forEach(function(it){ctx.fillText("•",b[0]+14,yy);yy=wrap(ctx,it,b[0]+30,yy,hw-46,21)+6});
+    });
+    y+=hb+22;
+    ctx.fillStyle="#6b7078";ctx.font="13px system-ui,sans-serif";ctx.textAlign="center";ctx.fillText("Guia Visual de Tecidos • Ficha "+pn+" — "+t.nome,W/2,y);y+=26;ctx.textAlign="left";
+    var out=document.createElement("canvas");out.width=W*S;out.height=Math.ceil(y*S);out.getContext("2d").drawImage(cv,0,0);
+    var fn="ficha-"+pn+"-"+norm(t.nome).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".png";
+    out.toBlob(function(b){
+      var file=null;try{file=new File([b],fn,{type:"image/png"})}catch(e){}
+      var done=function(){btn.disabled=false;btn.textContent="⬇ Salvar como imagem"};
+      if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)){
+        navigator.share({files:[file],title:t.nome}).catch(function(){}).then(done);
+      }else{
+        var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);done();toast("Imagem salva");
+      }
+    },"image/png");
+  }).catch(function(){btn.disabled=false;btn.textContent="⬇ Salvar como imagem";toast("Não foi possível gerar a imagem")});
+}
+})();
+</script>
+</body>
+</html>

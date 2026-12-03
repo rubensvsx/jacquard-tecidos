@@ -1,2 +1,11 @@
-# jacquard-tecidos
-Joseph Marie Jacquard criou em 1804 o tear que controla o desenho do ligamento por cartões perfurados, a base de toda a tecelagem moderna. Ele também combina com o guia, que já traz o ligamento "jacq" nas fichas. Esse projeto visa disponibilizar para os usuário um catalogo de tecidos com referências de uso dos mesmo.
+# Jacquard · Guia Visual de Tecidos
+
+Guia visual e pesquisável de 85 tecidos para corte e costura: foto, textura, caimento, ligamento, composição, gramatura, encolhimento, parâmetros de costura e dicas de bancada.
+
+- Busca instantânea (sem diferenciar acentos) e filtros por grupo, nível, elasticidade e uso
+- Ficha de cada tecido com link próprio (`#/25`)
+- Botão **Salvar como imagem** para compartilhar a ficha aberta
+
+Site estático (`index.html` + `data.json` + `img/`), publicado com GitHub Pages.
+
+Nome em homenagem a Joseph Marie Jacquard (1804), inventor do tear que programa o desenho do tecido por cartões perfurados.
