@@ -368,7 +368,7 @@ function compare(ids){
     var urls=["./","index.html","data.json","manifest.webmanifest","preview.jpg","icon-192.png","icon-512.png","logo-j.png","favicon-64.png"];
     T.forEach(function(t){var p=pad(t.id);["f","t","x"].forEach(function(k){urls.push("img/"+k+"/"+p+".webp")})});
     var done=0,i=0,fail=0;btn.textContent="Baixando 0%…";
-    caches.open("jq-v2").then(function(c){
+    caches.open("jq-v3").then(function(c){
       function next(){
         if(i>=urls.length)return Promise.resolve();
         var u=urls[i++];
