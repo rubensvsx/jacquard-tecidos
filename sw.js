@@ -1,6 +1,6 @@
 /* Jacquard — service worker. Para publicar imagens novas com o mesmo nome, aumente V. */
-const V='jq-v1';
-const SHELL=['./','index.html','data.json','manifest.webmanifest','preview.jpg','icon-192.png'];
+const V='jq-v2';
+const SHELL=['./','index.html','data.json','manifest.webmanifest','preview.jpg','icon-192.png','logo-j.png','favicon-64.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

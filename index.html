@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#fdfcf9">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233d5a73'/%3E%3Cpath d='M6 9h20M6 16h20M6 23h20' stroke='%23fdfcf9' stroke-width='3'/%3E%3Cpath d='M10 5v22M17 5v22M24 5v22' stroke='%23fdfcf9' stroke-width='2' opacity='.45'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="favicon-64.png">
 <style>
 :root{--bg:#fdfcf9;--ink:#23272e;--mut:#6b7078;--line:#ddd8cc;--card:#fff;--c:#3d5a73;--band:#eef2f5;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}
@@ -30,6 +30,7 @@ button,select,input{font:inherit;color:inherit}
 header.top{position:sticky;top:0;z-index:20;background:rgba(253,252,249,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 .brandrow{display:flex;align-items:baseline;gap:10px;padding:12px 0 6px;flex-wrap:wrap}
+.brandrow{align-items:center}.logo{height:30px;width:auto;display:block;align-self:center}
 .brandrow h1{font-family:var(--serif);font-size:22px;letter-spacing:.04em;margin:0;font-weight:700}
 .brandrow span{color:var(--mut);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
 .search{position:relative;margin:4px 0 8px}
@@ -153,7 +154,7 @@ body.has-bar #lista{padding-bottom:70px}
 </head>
 <body>
 <header class="top"><div class="wrap">
- <div class="brandrow"><h1>JACQUARD</h1><span>Guia visual de tecidos</span></div>
+ <div class="brandrow"><img class="logo" src="logo-j.png" alt="" width="24" height="30"><h1>JACQUARD</h1><span>Guia visual de tecidos</span></div>
  <div class="search">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
   <input id="q" type="search" placeholder="Buscar tecido, composição, uso… (ex.: cetim, linho, calça)" autocomplete="off" enterkeyhint="search">
@@ -364,10 +365,10 @@ function compare(ids){
   try{if(localStorage.getItem("jq-off")==="1")ok();else btn.textContent="⬇ Baixar para usar offline"}catch(e){btn.textContent="⬇ Baixar para usar offline"}
   btn.addEventListener("click",function(){
     if(!D)return;btn.disabled=true;
-    var urls=["./","index.html","data.json","manifest.webmanifest","preview.jpg","icon-192.png","icon-512.png"];
+    var urls=["./","index.html","data.json","manifest.webmanifest","preview.jpg","icon-192.png","icon-512.png","logo-j.png","favicon-64.png"];
     T.forEach(function(t){var p=pad(t.id);["f","t","x"].forEach(function(k){urls.push("img/"+k+"/"+p+".webp")})});
     var done=0,i=0,fail=0;btn.textContent="Baixando 0%…";
-    caches.open("jq-v1").then(function(c){
+    caches.open("jq-v2").then(function(c){
       function next(){
         if(i>=urls.length)return Promise.resolve();
         var u=urls[i++];
