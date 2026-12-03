@@ -16,6 +16,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#fdfcf9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233d5a73'/%3E%3Cpath d='M6 9h20M6 16h20M6 23h20' stroke='%23fdfcf9' stroke-width='3'/%3E%3Cpath d='M10 5v22M17 5v22M24 5v22' stroke='%23fdfcf9' stroke-width='2' opacity='.45'/%3E%3C/svg%3E">
 <style>
@@ -121,6 +124,31 @@ mark{background:#fbe9a6;padding:0 1px;border-radius:2px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#23272e;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
 .toast.on{opacity:1}
 @media(max-width:520px){.lig{width:100%}.ligl{text-align:left}.props{grid-template-columns:repeat(5,minmax(0,1fr))}.pc{padding:10px 1px;min-width:0}.pc b{font-size:8px;letter-spacing:0}.pc span{font-size:10px}.dots{gap:2px}.dots i{width:6px;height:6px;border-width:1.2px}}
+
+.cmpb{position:absolute;right:8px;top:8px;background:rgba(255,255,255,.94);border:1px solid var(--line);color:var(--ink);font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.cmpb[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.cmpbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#23272e;color:#fff;display:none;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.cmpbar.on{display:block}
+.cmpbar .in{max-width:1180px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cmpbar .tx{flex:1;font-size:14px;min-width:150px}
+.cmpbar .btn{background:#fff;color:#23272e;border-color:#fff}.cmpbar .btn.pri{background:#e8c36a;border-color:#e8c36a;color:#23272e;font-weight:700}
+.cmpbar .btn[disabled]{opacity:.45;cursor:not-allowed}
+body.has-bar #lista{padding-bottom:70px}
+.chead{position:sticky;top:var(--hh,50px);z-index:10;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.cgrid{display:grid;gap:10px}
+.ch{border-top:4px solid var(--c);background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:8px;padding:7px 9px;min-width:0}
+.ch .n{font-size:11px;font-weight:700;color:var(--c)}
+.ch a{display:block;font-family:var(--serif);font-weight:700;font-size:16px;line-height:1.15;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+.ch button{float:right;border:0;background:none;font-size:20px;line-height:1;color:var(--mut);cursor:pointer;padding:0 0 0 6px}
+.crow{margin-top:14px}
+.clab{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:700;margin-bottom:5px}
+.ccell{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;min-width:0;overflow-wrap:anywhere}
+.ccell.im{padding:4px}.ccell.im img,.ccell.im svg{display:block;width:100%;aspect-ratio:180/113;object-fit:cover}
+.ccell .dots{justify-content:flex-start;margin-bottom:3px}
+.ccell small{display:block;color:var(--mut);font-size:12px}
+.hint{color:var(--mut);padding:30px 4px}
+@media(max-width:520px){.ccell{font-size:12.5px;padding:6px 7px}.ch a{font-size:14px}.cmpb{font-size:10.5px;padding:2px 7px}}
+.offb{color:#3d5a73}
 </style>
 </head>
 <body>
@@ -135,12 +163,13 @@ mark{background:#fbe9a6;padding:0 1px;border-radius:2px}
 </div></header>
 <main class="wrap">
  <section id="lista">
-  <div class="meta"><span id="count"></span><button id="reset" hidden>Limpar filtros</button></div>
+  <div class="meta"><span id="count"></span><span><button id="off" class="offb" type="button" hidden>Usar offline</button> <button id="reset" hidden>Limpar filtros</button></span></div>
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" hidden>Nenhum tecido encontrado. Tente outro termo ou limpe os filtros.</div>
  </section>
  <section id="ficha"></section>
 </main>
+<div class="cmpbar" id="cmpbar"><div class="in"><span class="tx" id="cmptx"></span><button class="btn" id="cmpclr">Limpar</button><button class="btn pri" id="cmpgo">Comparar</button></div></div>
 <div class="toast" id="toast"></div>
 <script>
 (function(){
@@ -197,12 +226,13 @@ function render(){
   var r=T.filter(match);
   if(S.q)r.sort(function(a,b){return score(a)-score(b)||a.id-b.id});
   $("#grid").innerHTML=r.map(function(t){
-    return '<a class="card" href="#/'+slug(t)+'" style="--c:'+t.cor+'"><div class="im"><img loading="lazy" decoding="async" src="img/t/'+pad(t.id)+'.webp" alt="'+esc(t.nome)+'"><span class="n">'+pad(t.id)+'</span></div><div class="tx"><h3>'+esc(t.nome)+'</h3><p>'+esc(t.cab.replace(/^.*?•\s*/,"").toLowerCase().replace(/^./,function(c){return c.toUpperCase()}))+'</p></div></a>';
+    return '<a class="card" href="#/'+slug(t)+'" style="--c:'+t.cor+'"><div class="im"><img loading="lazy" decoding="async" src="img/t/'+pad(t.id)+'.webp" alt="'+esc(t.nome)+'"><span class="n">'+pad(t.id)+'</span><span class="cmpb" role="button" tabindex="0" data-id="'+t.id+'" aria-pressed="false">+ Comparar</span></div><div class="tx"><h3>'+esc(t.nome)+'</h3><p>'+esc(t.cab.replace(/^.*?•\s*/,"").toLowerCase().replace(/^./,function(c){return c.toUpperCase()}))+'</p></div></a>';
   }).join("");
   $("#count").textContent=r.length+(r.length===1?" tecido":" tecidos")+(r.length<T.length?" de "+T.length:"");
   $("#empty").hidden=r.length>0;
   var on=S.q||S.g!==null||S.n||S.e||S.u;$("#reset").hidden=!on;
   $("#clr").style.display=S.q?"block":"none";
+  cmpUI();
 }
 function pad(n){return (n<10?"0":"")+n}
 $("#q").addEventListener("input",function(){S.q=this.value.trim();render();if(document.body.classList.contains("det")&&S.q){location.hash="#/"}});
@@ -237,16 +267,23 @@ function ficha(t){
 }
 function route(){
   if(!D)return;
+  var cm=location.hash.match(/^#\/comparar\/([\d,]*)$/);
+  if(cm){
+    var ids=cm[1].split(",").map(Number).filter(function(x){return byId[x]}).slice(0,3);
+    document.body.classList.add("det");$("#ficha").innerHTML=compare(ids);document.title="Comparar tecidos · Jacquard";window.scrollTo(0,0);
+    document.documentElement.style.setProperty("--hh",document.querySelector("header.top").offsetHeight+"px");
+    var cl=$("#cmplnk");if(cl)cl.onclick=copyLink;cmpUI();return;
+  }
   var m=location.hash.match(/^#\/(\d+)(?:-[a-z0-9-]*)?$/);
   if(m&&byId[+m[1]]){
     var t=byId[+m[1]];
     if(location.hash!=="#/"+slug(t)){history.replaceState(null,"","#/"+slug(t))}
-    document.body.classList.add("det");$("#ficha").innerHTML=ficha(t);
+    document.body.classList.add("det");$("#ficha").innerHTML=ficha(t);cmpUI();
     document.title=t.nome+" · Jacquard";window.scrollTo(0,0);
     $("#png").onclick=function(){exportPng(t)};
     $("#lnk").onclick=function(){copyLink()};
   }else{
-    document.body.classList.remove("det");document.title="Jacquard · Guia Visual de Tecidos";
+    document.body.classList.remove("det");document.title="Jacquard · Guia Visual de Tecidos";cmpUI();
     var y=window._y||0; if(y)setTimeout(function(){window.scrollTo(0,y)},0);
   }
 }
@@ -265,6 +302,84 @@ function copyLink(){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){toast("Link copiado")},function(){prompt("Copie o link:",u)})}
   else prompt("Copie o link:",u);
 }
+
+
+/* ---------- comparar ---------- */
+var CMP=[];try{CMP=(JSON.parse(localStorage.getItem("jq-cmp")||"[]")||[]).slice(0,3)}catch(e){}
+function cmpSave(){try{localStorage.setItem("jq-cmp",JSON.stringify(CMP))}catch(e){}}
+function cmpUI(){
+  document.querySelectorAll(".cmpb").forEach(function(b){var on=CMP.indexOf(+b.dataset.id)>=0;b.setAttribute("aria-pressed",String(on));b.textContent=on?"✓ Comparar":"+ Comparar"});
+  var bar=$("#cmpbar"),show=CMP.length>0&&!document.body.classList.contains("det");
+  bar.classList.toggle("on",show);document.body.classList.toggle("has-bar",show);
+  $("#cmptx").textContent=CMP.length+(CMP.length===1?" tecido selecionado":" tecidos selecionados")+(CMP.length<2?" — escolha mais um":" (máx. 3)");
+  $("#cmpgo").disabled=CMP.length<2;
+}
+function cmpToggle(id){
+  var i=CMP.indexOf(id);
+  if(i>=0)CMP.splice(i,1);else{if(CMP.length>=3){toast("Máximo de 3 tecidos");return}CMP.push(id)}
+  cmpSave();cmpUI();
+}
+document.addEventListener("click",function(e){var b=e.target.closest(".cmpb");if(!b)return;e.preventDefault();e.stopPropagation();cmpToggle(+b.dataset.id)},true);
+document.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("cmpb")){e.preventDefault();cmpToggle(+e.target.dataset.id)}});
+$("#cmpclr").addEventListener("click",function(){CMP=[];cmpSave();cmpUI()});
+$("#cmpgo").addEventListener("click",function(){if(CMP.length>=2)location.hash="#/comparar/"+CMP.join(",")});
+function compare(ids){
+  var back='<div class="nav"><a class="btn" href="#/">← Voltar à lista</a><button class="btn" id="cmplnk">🔗 <span class="lg">Copiar </span>link</button></div>';
+  if(ids.length<2){return back+'<div class="hint">Escolha pelo menos 2 tecidos na lista usando o botão <b>+ Comparar</b> em cada card.</div>'}
+  var n=ids.length,ts=ids.map(function(i){return byId[i]}),d=D;
+  var g='style="grid-template-columns:repeat('+n+',minmax(0,1fr))"';
+  var row=function(l,f,cls){return '<div class="crow"><div class="clab">'+l+'</div><div class="cgrid" '+g+'>'+ts.map(function(t){return '<div class="ccell '+(cls||"")+'" style="--c:'+t.cor+'">'+f(t)+'</div>'}).join("")+'</div></div>'};
+  var dots=function(v,col){var s="";for(var k=0;k<5;k++)s+='<i style="'+(k<v?'background:'+col+';':'')+'border-color:'+col+'"></i>';return '<div class="dots">'+s+'</div>'};
+  var head='<div class="chead"><div class="cgrid" '+g+'>'+ts.map(function(t){
+    var rest=ids.filter(function(x){return x!==t.id}).join(",");
+    return '<div class="ch" style="--c:'+t.cor+'"><button aria-label="Remover" onclick="location.hash=\'#/comparar/'+rest+'\'">×</button><span class="n">'+pad(t.id)+'</span><a href="#/'+slug(t)+'">'+esc(t.nome)+'</a></div>'}).join("")+'</div></div>';
+  var h=back+head;
+  h+=row("Foto",function(t){return '<img src="img/f/'+pad(t.id)+'.webp" alt="'+esc(t.nome)+'">'},"im");
+  h+=row("Textura",function(t){return '<img src="img/x/'+pad(t.id)+'.webp" alt="">'},"im");
+  h+=row("Caimento",function(t){return t.cmsvg},"im");
+  h+=row("Caimento",function(t){return esc(t.caimento)}).replace('<div class="clab">Caimento</div>','<div class="clab">Descrição do caimento</div>');
+  h+=row("Grupo",function(t){return esc(t.cab)+'<small>'+esc(t.nivel)+'</small>'});
+  h+=row("Composição comum",function(t){return esc(t.comp.join(", "))});
+  h+=row("Gramatura",function(t){return '<b>'+esc(t.gram)+'</b><small>'+esc(t.gramdesc)+'</small>'});
+  h+=row("Encolhimento",function(t){return t.encolhe});
+  ["Fluidez","Brilho","Transparência","Elasticidade","Peso"].forEach(function(nm,i){
+    h+=row(nm,function(t){var p=t.props[i];return dots(p[1],t.cor)+esc(p[2])});
+  });
+  h+=row("Toque & aspecto",function(t){return esc(t.toque)});
+  h+=row("Agulha",function(t){return esc(t.costura.agulha)});
+  h+=row("Ponto",function(t){return esc(t.costura.ponto)});
+  h+=row("Linha",function(t){return esc(t.costura.linha)});
+  h+=row("Acabamento",function(t){return esc(t.costura.acabamento)});
+  h+=row("Ideal para",function(t){return esc(t.ideal.join(", "))});
+  return h+'<div class="foot">Comparação de tecidos • Jacquard</div>';
+}
+
+/* ---------- uso offline ---------- */
+(function(){
+  var btn=$("#off");if(!btn||!("serviceWorker" in navigator)||!window.caches)return;
+  var secure=location.protocol==="https:"||location.hostname==="localhost";if(!secure)return;
+  navigator.serviceWorker.register("sw.js").catch(function(){});
+  btn.hidden=false;
+  var ok=function(){btn.textContent="✓ Disponível offline";btn.disabled=true};
+  try{if(localStorage.getItem("jq-off")==="1")ok();else btn.textContent="⬇ Baixar para usar offline"}catch(e){btn.textContent="⬇ Baixar para usar offline"}
+  btn.addEventListener("click",function(){
+    if(!D)return;btn.disabled=true;
+    var urls=["./","index.html","data.json","manifest.webmanifest","preview.jpg","icon-192.png","icon-512.png"];
+    T.forEach(function(t){var p=pad(t.id);["f","t","x"].forEach(function(k){urls.push("img/"+k+"/"+p+".webp")})});
+    var done=0,i=0,fail=0;btn.textContent="Baixando 0%…";
+    caches.open("jq-v1").then(function(c){
+      function next(){
+        if(i>=urls.length)return Promise.resolve();
+        var u=urls[i++];
+        return fetch(u).then(function(r){if(r.ok)return c.put(u,r);fail++}).catch(function(){fail++}).then(function(){done++;btn.textContent="Baixando "+Math.round(done*100/urls.length)+"%…";return next()});
+      }
+      return Promise.all([next(),next(),next(),next(),next(),next()]);
+    }).then(function(){
+      if(fail){btn.disabled=false;btn.textContent="⬇ Tentar baixar de novo";toast("Alguns arquivos não baixaram")}
+      else{try{localStorage.setItem("jq-off","1")}catch(e){}ok();toast("Pronto: o guia já funciona sem internet")}
+    });
+  });
+})();
 
 /* ---------- exportar ficha como imagem (canvas, sem bibliotecas) ---------- */
 function loadImg(src){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=src})}
